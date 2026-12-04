@@ -21,6 +21,9 @@
     if(!hdr) return;
     var y = window.scrollY;
     document.body.classList.toggle("past", y > window.innerHeight * .55);
+    var under = document.elementsFromPoint(window.innerWidth / 2, 26).filter(function(e){ return !hdr.contains(e) && !e.closest(".mmenu"); })[0];
+    var sec = under && under.closest(".light, .dark, .redband, .slide, .hero");
+    hdr.classList.toggle("on-light", !!(sec && sec.classList.contains("light")));
     if(y < 80 || document.body.classList.contains("menu-open")) hdr.classList.remove("hide");
     else if(y > lastY + 2) hdr.classList.add("hide");
     else if(y < lastY - 2) hdr.classList.remove("hide");

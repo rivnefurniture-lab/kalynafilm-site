@@ -40,8 +40,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .ul:hover{color:var(--red)}
 .dark .ul:hover{color:#fff}
 
-/* header: tiny, always on top, inverts itself over light and dark */
-.hdr{position:fixed;top:0;left:0;right:0;z-index:100;mix-blend-mode:difference;color:#fff;transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+/* header: tiny, always on top, dark text over light sections */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;color:#fff;transition:transform .4s cubic-bezier(.2,.7,.1,1),color .2s}
+.hdr.on-light{color:var(--black)}
+.hdr.on-light .brand img{filter:invert(1)}
+.menu-open .hdr{color:#fff}
+.menu-open .hdr .brand img{filter:none}
 .hdr.hide{transform:translateY(-110%)}
 .hdr .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;padding:0 var(--g)}
 .hdr nav{display:flex;gap:clamp(14px,1.8vw,28px)}
