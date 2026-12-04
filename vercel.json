@@ -2,6 +2,6 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/films/:slug", "destination": "/film.html" }
+    { "source": "/films/:slug", "destination": "/film" }
   ]
 }
