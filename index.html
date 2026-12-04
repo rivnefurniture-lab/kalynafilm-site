@@ -16,18 +16,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
-<body>
+<body class="home">
 <header class="hdr">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Kalyna Film, home"><img src="/assets/img/logo-light.png" alt="Kalyna Film" width="1000" height="161"></a>
-    <nav class="nav" aria-label="Main"><a href="/films">Films</a><a href="/studio">Studio</a><a href="/partners">Partners</a><a href="/journal">Journal</a><a href="/contact">Contact</a><a class="access" href="/industry"><svg class="lock" viewBox="0 0 12 13" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="5.5" width="9" height="6.5" rx="1"/><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>Industry</a></nav>
-    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <div class="in">
+    <nav aria-label="Main"><a href="/films">Films</a><a href="/studio">Studio</a><a href="/partners">Partners</a><a href="/journal">Journal</a><a href="/contact">Contact</a></nav>
+    <a class="brand" href="/" aria-label="Kalyna Film, home"><img src="/assets/img/logo-mono.png" alt="Kalyna Film" width="1200" height="152"></a>
+    <div class="right"><a class="desk" href="/industry">Industry access →</a><button class="menu-btn" aria-expanded="false">Menu</button></div>
   </div>
 </header>
-<nav class="mmenu" aria-label="Mobile"><a href="/films">Films</a><a href="/studio">Studio</a><a href="/partners">Partners</a><a href="/journal">Journal</a><a href="/contact">Contact</a><a class="small" href="/industry"><svg class="lock" viewBox="0 0 12 13" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="5.5" width="9" height="6.5" rx="1"/><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>Industry access</a></nav>
+<nav class="mmenu" aria-label="Mobile"><a href="/films">Films</a><a href="/studio">Studio</a><a href="/partners">Partners</a><a href="/journal">Journal</a><a href="/contact">Contact</a><div class="foot"><a href="/industry">Industry access →</a><a href="mailto:kf@kalynafilm.com">kf@kalynafilm.com</a></div></nav>
 <main>
 <section class="hero">
   <img class="poster" src="/assets/img/hero-poster.jpg" alt="" width="1600" height="900">
@@ -35,105 +35,80 @@
     <source src="/assets/video/hero-720.mp4" type="video/mp4" media="(max-width: 900px)">
     <source src="/assets/video/hero.mp4" type="video/mp4">
   </video>
-  <div class="copy"><div class="wrap foot">
+  <div class="mark"><img src="/assets/img/logo-xl.png" alt="Kalyna Film" width="3000" height="380"></div>
+  <div class="foot">
     <div>
-      <div class="label">Independent film studio <span class="red">/</span> Kyiv, Ukraine</div>
-      <h1 class="d1">Films produced in Ukraine for the world to see.</h1>
-      <p class="sub">Original documentaries. Bold scripted stories. Global perspectives.</p>
-      <div class="actions">
-        <a class="btn" href="/films">Explore our films <span class="arrow">↗</span></a>
-        <button class="tlink" data-reel>Watch our showreel <svg class="play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M6.5 5.2v5.6L11 8z" fill="currentColor" stroke="none"/></svg></button>
-      </div>
+      <h1 class="l">Films produced in Ukraine for the world to see.</h1>
+      <p class="s sub">Original documentaries. Bold scripted stories. Global perspectives.</p>
     </div>
-    <div class="tc label"><i class="berry"></i><span id="tc">00:00:00:00</span><span class="dim">Kalyna Film reel</span></div>
-  </div></div>
-</section>
-
-<section class="slate" id="slate" data-slate aria-label="The slate">
-  <div class="stage">
-    <div class="arts"></div>
-    <div class="veil"></div>
-    <div class="in">
-      <div class="top"><span class="label">The slate</span><span class="label dim">2026 / 2027</span></div>
-      <ol class="idx"></ol>
-      <div class="bot">
-        <div class="count label"><span><b>01</b> / <span class="total">08</span></span><a class="tlink" href="/films">View the full slate <span class="arrow">↗</span></a></div>
-        <div class="now"></div>
-      </div>
-    </div>
-  </div>
-  <div class="frames">
-    <div class="head"><span class="label">The slate</span><span class="label dim">2026 / 2027</span></div>
-    <div class="frames-list"></div>
-    <div class="more"><a class="tlink" href="/films">View the full slate <span class="arrow">↗</span></a></div>
+    <div class="btns"><button class="ob" data-reel>Watch showreel</button><a class="ob" href="/films">All films →</a></div>
   </div>
 </section>
 
-<section class="sec statement">
-  <div class="wrap">
-    <div class="label rv">Studio</div>
-    <h2 class="d1 rv">The world is full of stories. <em>Not all of them have been told.</em></h2>
+<div data-slides></div>
+
+<section class="light sec g">
+  <div class="sec-h"><h2 class="xl">All films</h2><a class="cap ul" href="/films">The full slate →</a></div>
+  <div class="grid4" data-grid></div>
+</section>
+
+<section class="light sec g" style="padding-top:0">
+  <hr class="rule" style="margin-bottom:clamp(20px,2.4vw,36px)">
+  <div class="split">
+    <h2 class="xl" style="max-width:13ch">The world is full of stories. Not all of them have been told.</h2>
+    <div class="txt m"><p>Kalyna Film is an independent film production company based in Kyiv, developing and producing original documentaries, feature films and series for international audiences.</p><p>We believe the most compelling stories emerge where extraordinary circumstances meet deeply human experiences.</p><p>With roots in Ukraine and an international outlook, we bring together distinctive voices, exceptional access and cinematic ambition to tell stories that deserve to travel beyond borders.</p>
+      <a class="ul more" href="/studio">About the studio →</a></div>
   </div>
-  <figure class="scope rv"><img src="/assets/img/stills/reel-river.jpg" alt="Still from a Kalyna Film production" loading="lazy"><figcaption><span class="label dim">From the Kalyna Film reel</span><span class="label dim">2.39 : 1</span></figcaption></figure>
-  <div class="wrap two">
-    <div class="txt rv"><p>Kalyna Film is an independent film production company based in Kyiv, developing and producing original documentaries, feature films and series for international audiences.</p>
-        <p>We believe the most compelling stories emerge where extraordinary circumstances meet deeply human experiences.</p>
-        <p>With roots in Ukraine and an international outlook, we bring together distinctive voices, exceptional access and cinematic ambition to tell stories that deserve to travel beyond borders.</p>
-        <a class="tlink" href="/studio">About the studio <span class="arrow">↗</span></a></div>
-    <div><ol class="pillars">
-        <li class="rv"><span class="n">01</span><h3 class="d3">Access</h3><p>Stories, people and perspectives that cannot easily be reached by international production companies.</p></li>
-        <li class="rv"><span class="n">02</span><h3 class="d3">Craft</h3><p>Character-driven storytelling with the ambition and visual sophistication of international cinema.</p></li>
-        <li class="rv"><span class="n">03</span><h3 class="d3">Global ambition</h3><p>Films developed for international audiences from the very beginning.</p></li>
-      </ol></div>
+  <div class="cols3">
+      <div><h3>Access</h3><p>Stories, people and perspectives that cannot easily be reached by international production companies.</p></div>
+      <div><h3>Craft</h3><p>Character-driven storytelling with the ambition and visual sophistication of international cinema.</p></div>
+      <div><h3>Global ambition</h3><p>Films developed for international audiences from the very beginning.</p></div>
+    </div>
+</section>
+
+<section class="dark sec g">
+  <div class="split">
+    <div>
+      <h2 class="xl" style="max-width:11ch">Great stories travel further together.</h2>
+      <p class="m" style="max-width:36ch;margin-top:22px">We collaborate with international broadcasters, streaming platforms, distributors and independent producers to develop and bring distinctive stories to global audiences.</p>
+    </div>
+    <div class="rows l"><a href="/partners#co-production"><span>International co-production</span><span>→</span></a><a href="/partners#commissions"><span>Original commissions</span><span>→</span></a><a href="/partners#distribution"><span>Acquisitions and distribution</span><span>→</span></a><a href="/partners#ukraine"><span>Production partnerships in Ukraine</span><span>→</span></a></div>
   </div>
 </section>
 
-<section class="sec tight partners">
-  <div class="wrap two">
-    <div class="rv">
-      <div class="label">International partnerships</div>
-      <h2 class="d2">Great stories travel further together.</h2>
-      <p class="lead">We collaborate with international broadcasters, streaming platforms, distributors and independent producers to develop and bring distinctive stories to global audiences.</p>
-    </div>
-    <div class="rows rv"><a href="/partners#co-production">International co-production<span class="arrow">↗</span></a><a href="/partners#commissions">Original commissions<span class="arrow">↗</span></a><a href="/partners#distribution">Acquisitions and distribution<span class="arrow">↗</span></a><a href="/partners#ukraine">Production partnerships in Ukraine<span class="arrow">↗</span></a></div>
+<section class="light sec g">
+  <div class="sec-h"><h2 class="xl">Journal</h2><a class="cap ul" href="/journal">Field notes →</a></div>
+  <div class="cards">
+      <article class="card"><div class="pic"><img src="/assets/img/keyart/life-train-s.jpg" alt="" loading="lazy"><span class="tag">From the field</span></div><h3>Filming a country that refuses to stop moving</h3><p>Inside the making of Life Train.</p><div class="by mute">Kalyna Journal — soon</div></article>
+      <article class="card"><div class="pic"><img src="/assets/img/keyart/asymmetric-s.jpg" alt="" loading="lazy"><span class="tag">Production diaries</span></div><h3>Documenting the future of warfare</h3><p>Behind the scenes of Asymmetric.</p><div class="by mute">Kalyna Journal — soon</div></article>
+      <article class="card"><div class="pic"><img src="/assets/img/keyart/untold-stories-s.jpg" alt="" loading="lazy"><span class="tag">The archive</span></div><h3>History through the footage we almost lost</h3><p>Researching the Eastern Front.</p><div class="by mute">Kalyna Journal — soon</div></article>
   </div>
 </section>
 
-<section class="sec tight">
-  <div class="wrap">
-    <div class="sec-head"><h2 class="d2 rv">Journal</h2><a class="tlink" href="/journal">Field notes <span class="arrow">↗</span></a></div>
-    <div class="jgrid">
-      <article class="jcard rv"><div class="pic"><img src="/assets/img/keyart/life-train-s.jpg" alt="" loading="lazy"></div><div class="label red">From the field</div><h3 class="d3">Filming a country that refuses to stop moving</h3><p>Inside the making of Life Train</p><span class="label dim soon">Coming soon</span></article>
-      <article class="jcard rv"><div class="pic"><img src="/assets/img/keyart/asymmetric-s.jpg" alt="" loading="lazy"></div><div class="label red">Production diaries</div><h3 class="d3">Documenting the future of warfare</h3><p>Behind the scenes of Asymmetric</p><span class="label dim soon">Coming soon</span></article>
-      <article class="jcard rv"><div class="pic"><img src="/assets/img/keyart/untold-stories-s.jpg" alt="" loading="lazy"></div><div class="label red">The archive</div><h3 class="d3">History through the footage we almost lost</h3><p>Researching the Eastern Front</p><span class="label dim soon">Coming soon</span></article>
+<section class="redband sec g">
+  <div class="split">
+    <div>
+      <h2 class="xl">Industry access</h2>
+      <p class="m" style="max-width:34ch;margin:22px 0 26px">Private access for commissioners, distributors, sales agents and festival programmers. One link instead of a pile of attachments.</p>
+      <a class="ob fill" href="/industry">Request access →</a>
     </div>
-  </div>
-</section>
-
-<section class="sec band">
-  <div class="wrap two">
-    <div class="rv">
-      <div class="label" style="display:flex;align-items:center;gap:10px"><svg class="lock" viewBox="0 0 12 13" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1.5" y="5.5" width="9" height="6.5" rx="1"/><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5"/></svg>Kalyna / Industry</div>
-      <h2 class="d2">Private access for industry professionals.</h2>
-      <p>One link for screeners, decks and rights, granted to you personally instead of a pile of attachments.</p>
-      <p style="margin-top:30px"><a class="btn ivory" href="/industry">Request industry access <span class="arrow">↗</span></a></p>
-    </div>
-    <div class="rv"><ul class="checks "><li><span>01</span>Unreleased trailers and screeners</li><li><span>02</span>International development slate</li><li><span>03</span>Project pitch decks</li><li><span>04</span>Available rights and territories</li><li><span>05</span>Production updates</li><li><span>06</span>Private meeting requests</li></ul></div>
+    <ul class="plain m"><li>Unreleased trailers and screeners</li><li>International development slate</li><li>Project pitch decks</li><li>Available rights and territories</li><li>Production updates</li><li>Private meeting requests</li></ul>
   </div>
 </section>
 </main>
-<footer class="ftr" style="border-top:0">
-  <div class="wrap">
-    <div class="claim d1"><span>Made in Ukraine.</span><span><em>Made for the world.</em></span></div>
-    <p class="bill billing"><span><small>Kalyna Film</small>An independent film studio</span> <span><small>Based in</small>Kyiv, Ukraine</span> <span><small>Founded</small>2022</span> <span><small>CEO &amp; Founder</small>Halyna Khrapko</span> <span><small>Executive producer</small>Oleksandr Ts</span> <span><small>Creative producer</small>Nicko</span> <span><small>International development</small>Joseph DiRienzo</span> <span><small>PR &amp; marketing</small>Anastasiya Mironova</span> <span><small>Creative development</small>Svitlana Lykhovyd</span> <span><small>Producing</small>Documentaries, feature films and series</span></p>
-    <div class="cols">
-      <a class="mail" href="mailto:kf@kalynafilm.com">kf@kalynafilm.com</a>
-      <div class="links"><a href="/films">Films</a><a href="/studio">Studio</a><a href="/partners">Partners</a><a href="/journal">Journal</a><a href="/contact">Contact</a><a href="/industry">Industry</a><a href="https://instagram.com/kalyna_film" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KalynaFilm" target="_blank" rel="noopener">Facebook</a></div>
+<footer class="ftr dark">
+  <div class="g">
+    <div class="links">
+      <div><a href="/films">Films</a><a href="/studio">Studio</a><a href="/partners">Partners</a><a href="/journal">Journal</a><a href="/contact">Contact</a></div>
+      <div><a href="/industry">Industry access</a><a href="/films">All films</a></div>
+      <div><a href="https://instagram.com/kalyna_film" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/KalynaFilm" target="_blank" rel="noopener">Facebook</a></div>
+      <div><a href="mailto:kf@kalynafilm.com">kf@kalynafilm.com</a><span class="mute">Kyiv, Ukraine</span></div>
     </div>
-    <div class="base"><img src="/assets/img/logo-light.png" alt="Kalyna Film" width="1000" height="161"><span class="label dim">© <span data-year>2026</span> Kalyna Film LLC</span></div>
+    <div class="mark"><img src="/assets/img/logo-xl.png" alt="Kalyna Film" width="3000" height="380" loading="lazy"></div>
+    <div class="legal cap mute"><span>© <span data-year>2026</span> Kalyna Film LLC</span><span>Made in Ukraine. Made for the world.</span></div>
   </div>
 </footer>
-<div class="reel" role="dialog" aria-label="Showreel"><button class="x" aria-label="Close">×</button><video controls playsinline preload="none" data-src="/assets/video/showreel.mp4" poster="/assets/img/hero-poster.jpg"></video></div>
+<div class="reel" role="dialog" aria-label="Showreel"><button class="ob x">Close</button><video controls playsinline preload="none" data-src="/assets/video/showreel.mp4" poster="/assets/img/hero-poster.jpg"></video></div>
 <script src="/assets/js/films.js"></script>
 <script src="/assets/js/site.js"></script>
 </body>

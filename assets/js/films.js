@@ -2,11 +2,13 @@
    One object per project. Edit the text here and every page updates:
    the home slate, the Films page and each project page (/films/<slug>).
    kinds: "documentary", "scripted", "series" (drive the filters).
+   feature: true puts the film on the home page as a full-screen still.
    art: file name in /assets/img/keyart (wide image, <art>.jpg and <art>-s.jpg). "" = no image yet.
    Leave a field empty ("") or remove it when it is not known yet. */
 window.FILMS = [
   {
     slug: "asymmetric",
+    feature: true,
     title: "Asymmetric",
     kinds: ["documentary"],
     format: "Feature documentary",
@@ -22,6 +24,7 @@ window.FILMS = [
   },
   {
     slug: "life-train",
+    feature: true,
     title: "Life Train",
     kinds: ["documentary"],
     format: "Feature documentary",
@@ -37,6 +40,7 @@ window.FILMS = [
   },
   {
     slug: "there-shall-be-light",
+    feature: true,
     title: "There Shall Be Light",
     kinds: ["documentary"],
     format: "Feature documentary",

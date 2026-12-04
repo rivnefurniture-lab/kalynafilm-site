@@ -3,158 +3,138 @@
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
-  function meta(f){ return [f.format, f.status].filter(Boolean).join(" · ") || "Coming soon"; }
-  function bySlug(s){ for(var i=0;i<FILMS.length;i++) if(FILMS[i].slug===s) return FILMS[i]; return null; }
-  function pad(n){ return (n<10?"0":"")+n; }
-  function art(f, small){ return f.art ? "/assets/img/keyart/"+f.art+(small?"-s":"")+".jpg" : ""; }
-  function plate(f){ return '<div class="plate" aria-hidden="true"><span>'+esc(f.title)+'</span></div>'; }
-  function bill(f){
-    var parts = [["Kalyna Film presents", f.format || "A new project"]];
-    if(f.status) parts.push(["Status", f.status]);
-    if(f.runtime) parts.push(["Running time", f.runtime]);
-    if(f.episodes) parts.push(["Length", f.episodes]);
-    (f.credits||[]).forEach(function(c){ parts.push([c.role, c.name]); });
-    return parts.map(function(p){ return '<span><small>'+esc(p[0])+'</small>'+esc(p[1])+'</span>'; }).join(" ");
+  function meta(f){ return [f.format, f.status].filter(Boolean).join(" — ") || "Coming soon"; }
+  function kind(f){
+    var k = f.kinds || [];
+    if(k.indexOf("documentary") > -1 && k.indexOf("series") > -1) return "Documentary series";
+    if(k.indexOf("series") > -1) return "Series";
+    if(k.indexOf("documentary") > -1) return "Documentary";
+    if(k.indexOf("scripted") > -1) return "Scripted";
+    return "Coming soon";
   }
+  function bySlug(s){ for(var i=0;i<FILMS.length;i++) if(FILMS[i].slug===s) return FILMS[i]; return null; }
+  function art(f, small){ return f.art ? "/assets/img/keyart/"+f.art+(small?"-s":"")+".jpg" : ""; }
 
   /* header */
-  var hdr = $(".hdr"), lastY = window.scrollY;
+  var hdr = $(".hdr"), lastY = window.scrollY, mb = $(".menu-btn");
   function onScroll(){
     if(!hdr) return;
-    var y = window.scrollY, down = y > lastY + 2, up = y < lastY - 2;
-    hdr.classList.toggle("solid", y > 60);
-    if(y < 120 || document.body.classList.contains("menu-open")) hdr.classList.remove("hide");
-    else if(down) hdr.classList.add("hide");
-    else if(up) hdr.classList.remove("hide");
+    var y = window.scrollY;
+    document.body.classList.toggle("past", y > window.innerHeight * .55);
+    if(y < 80 || document.body.classList.contains("menu-open")) hdr.classList.remove("hide");
+    else if(y > lastY + 2) hdr.classList.add("hide");
+    else if(y < lastY - 2) hdr.classList.remove("hide");
     lastY = y;
   }
   window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
-  var burger = $(".burger");
-  if(burger) burger.addEventListener("click", function(){
+  if(mb) mb.addEventListener("click", function(){
     var open = document.body.classList.toggle("menu-open");
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    mb.textContent = open ? "Close" : "Menu";
+    mb.setAttribute("aria-expanded", open ? "true" : "false");
   });
 
-  /* hero timecode */
-  var tc = $("#tc"), hv = $(".hero video");
-  if(tc && hv){
-    (function tick(){
-      var t = hv.currentTime || 0, s = Math.floor(t), fr = Math.floor((t - s) * 25);
-      tc.textContent = "00:" + pad(Math.floor(s/60)) + ":" + pad(s%60) + ":" + pad(fr);
-      requestAnimationFrame(tick);
-    })();
+  /* titles as wide as the screen */
+  var probe;
+  function width(s){
+    if(!probe){ probe = document.createElement("span"); probe.className = "fit"; probe.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;font-size:100px;margin:0;padding:0;display:inline-block"; document.body.appendChild(probe); }
+    probe.textContent = s; return probe.getBoundingClientRect().width;
   }
-
-  /* slate index */
-  var slate = $("[data-slate]");
-  if(slate){
-    var list = FILMS.filter(function(f){ return f.home; });
-    var N = list.length, active = -1, hovering = false;
-    slate.style.height = "calc(100vh + " + (N * 42) + "vh)";
-    var arts = $(".arts", slate), idx = $(".idx", slate), now = $(".now", slate), cnt = $(".count b", slate);
-    arts.innerHTML = list.map(function(f, i){
-      return f.art ? '<img alt="" data-src="'+art(f)+'"'+(i===0?' src="'+art(f)+'"':'')+'>' : plate(f);
-    }).join("");
-    idx.innerHTML = list.map(function(f, i){
-      return '<li><a href="/films/'+esc(f.slug)+'"><span class="n">'+pad(i+1)+'</span><span>'+esc(f.title)+'</span></a></li>';
-    }).join("");
-    $(".total", slate).textContent = pad(N);
-    var artEls = $$(".arts > *", slate), items = $$("li", idx);
-    function load(i){ var el = artEls[i]; if(el && el.tagName === "IMG" && !el.getAttribute("src")) el.setAttribute("src", el.getAttribute("data-src")); }
-    function setActive(i){
-      if(i === active || i < 0 || i >= N) return;
-      active = i; load(i); load(i+1);
-      artEls.forEach(function(el, k){ el.classList.toggle("on", k === i); });
-      items.forEach(function(el, k){ el.classList.toggle("on", k === i); });
-      var f = list[i];
-      cnt.textContent = pad(i+1);
-      now.innerHTML = '<div class="bill">'+bill(f)+'</div>'+
-        '<p class="log">'+esc(f.logline || (f.tagline ? f.tagline + "." : "Details coming soon."))+'</p>'+
-        '<a class="tlink" href="/films/'+esc(f.slug)+'">Discover the film <span class="arrow">↗</span></a>';
-    }
-    function fromScroll(){
-      var r = slate.getBoundingClientRect(), span = r.height - window.innerHeight;
-      var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
-      return Math.min(N-1, Math.floor(p * N));
-    }
-    window.addEventListener("scroll", function(){ if(!hovering) setActive(fromScroll()); }, {passive:true});
-    items.forEach(function(li, i){
-      li.addEventListener("mouseenter", function(){ hovering = true; setActive(i); });
-      $("a", li).addEventListener("focus", function(){ setActive(i); });
+  function fitAll(){
+    $$(".fit[data-fit]").forEach(function(el){
+      var text = el.getAttribute("data-fit"), W = el.clientWidth; if(!W) return;
+      var host = el.closest(".slide") || el.parentNode;
+      var maxH = (host.clientHeight || window.innerHeight) * parseFloat(el.getAttribute("data-h") || ".5");
+      var w = text.split(" "), best = null, i, j;
+      function consider(lines){
+        var widest = Math.max.apply(null, lines.map(width));
+        var size = W / widest * 100;
+        if(lines.length * size * .84 > maxH) size = maxH / (lines.length * .84);
+        if(!best || size > best.size + .5) best = {size:size, lines:lines};
+      }
+      consider([text]);
+      for(i=1;i<w.length;i++) consider([w.slice(0,i).join(" "), w.slice(i).join(" ")]);
+      for(i=1;i<w.length-1;i++) for(j=i+1;j<w.length;j++) consider([w.slice(0,i).join(" "), w.slice(i,j).join(" "), w.slice(j).join(" ")]);
+      el.style.fontSize = best.size.toFixed(1) + "px";
+      el.innerHTML = best.lines.map(function(l){ return "<span>"+esc(l)+"</span>"; }).join("");
     });
-    idx.addEventListener("mouseleave", function(){ hovering = false; setActive(fromScroll()); });
-    setActive(fromScroll());
-
-    /* phones: stacked frames */
-    var frames = $(".frames-list", slate);
-    if(frames) frames.innerHTML = list.map(function(f, i){
-      return '<a class="frame" href="/films/'+esc(f.slug)+'"><div class="pic">'+
-        (f.art ? '<img src="'+art(f, true)+'" alt="'+esc(f.title)+'" loading="lazy" width="960" height="540">' : plate(f))+'</div>'+
-        '<div class="cap"><div class="label"><span class="red">'+pad(i+1)+'</span> &nbsp; '+esc(meta(f))+'</div><h3>'+esc(f.title)+'</h3>'+
-        (f.logline ? '<p>'+esc(f.logline)+'</p>' : '')+'</div></a>';
-    }).join("");
+  }
+  function slide(f, opts){
+    opts = opts || {};
+    var tag = opts.link === false ? "section" : "a", href = opts.link === false ? "" : ' href="/films/'+esc(f.slug)+'"';
+    return '<'+tag+' class="slide'+(f.art?'':' plain')+(opts.short?' short':'')+'"'+href+'>'+
+      (f.art ? '<img src="'+art(f)+'" alt=""'+(opts.eager?'':' loading="lazy"')+'>' : '')+
+      '<div class="in"><div class="meta"><span class="cap">'+esc(opts.label || meta(f))+'</span>'+
+      (opts.button ? '<span class="ob">'+esc(opts.button)+' →</span>' : '')+'</div>'+
+      '<'+(opts.h1?'h1':'div')+' class="fit" data-fit="'+esc(f.title)+'" data-h="'+(opts.short?'.46':'.5')+'">'+esc(f.title)+'</'+(opts.h1?'h1':'div')+'></div></'+tag+'>';
+  }
+  function tile(f){
+    return '<a class="tile" href="/films/'+esc(f.slug)+'" data-kinds="'+esc((f.kinds||[]).join(" "))+'"><div class="pic">'+
+      (f.art ? '<img src="'+art(f, true)+'" alt="'+esc(f.title)+'" loading="lazy">' : '<b>'+esc(f.title)+'</b>')+'</div>'+
+      '<div class="row"><span>'+esc(f.title)+'</span><span class="s mute">'+esc(kind(f))+'</span></div></a>';
   }
 
-  /* films page tiles */
-  $$("[data-tiles]").forEach(function(el){
-    el.innerHTML = FILMS.map(function(f, i){
-      return '<a class="tile rv'+(i===0?' wide':'')+'" href="/films/'+esc(f.slug)+'" data-kinds="'+esc((f.kinds||[]).join(" "))+'">'+
-        '<div class="pic">'+(f.art ? '<img src="'+art(f, i!==0)+'" alt="'+esc(f.title)+'"'+(i<3?'':' loading="lazy"')+'>' : plate(f))+'</div>'+
-        '<div class="cap"><div class="label">'+esc(meta(f))+'</div><h3>'+esc(f.title)+'</h3><span class="go" aria-hidden="true">↗</span></div></a>';
-    }).join("");
+  /* home */
+  $$("[data-slides]").forEach(function(el){
+    el.innerHTML = FILMS.filter(function(f){ return f.feature; }).map(function(f){ return slide(f, {button:"View film"}); }).join("");
   });
-  $$("[data-filter-for]").forEach(function(bar){
-    var grid = document.getElementById(bar.getAttribute("data-filter-for"));
-    bar.addEventListener("click", function(e){
-      var b = e.target.closest("button"); if(!b || !grid) return;
-      $$("button", bar).forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
-      var k = b.getAttribute("data-kind"), first = true;
-      $$(".tile", grid).forEach(function(c){
-        var kinds = (c.getAttribute("data-kinds")||"").split(" ");
-        c.hidden = !(k === "all" || kinds.indexOf(k) > -1);
-        c.classList.remove("wide");
-        if(!c.hidden){ c.classList.add("in"); if(first){ c.classList.add("wide"); first = false; } }
+  $$("[data-grid]").forEach(function(el){ el.innerHTML = FILMS.map(tile).join(""); });
+
+  /* films page */
+  var fl = $("[data-flist]");
+  if(fl){
+    var arts = $(".farts", fl), rows = $(".rowsf", fl);
+    arts.innerHTML = FILMS.map(function(f){ return f.art ? '<img alt="" data-src="'+art(f)+'">' : '<i></i>'; }).join("");
+    rows.innerHTML = FILMS.map(function(f){
+      return '<a class="frow" href="/films/'+esc(f.slug)+'" data-kinds="'+esc((f.kinds||[]).join(" "))+'"><span>'+esc(f.title)+'</span><small>'+esc(kind(f))+'</small></a>';
+    }).join("");
+    $(".ftiles", fl).innerHTML = FILMS.map(tile).join("");
+    var artEls = $$(".farts > *", fl);
+    $$(".frow", rows).forEach(function(r, i){
+      r.addEventListener("mouseenter", function(){
+        artEls.forEach(function(a, k){
+          if(k === i && a.tagName === "IMG" && !a.getAttribute("src")) a.setAttribute("src", a.getAttribute("data-src"));
+          a.classList.toggle("on", k === i);
+        });
       });
     });
-  });
+    rows.addEventListener("mouseleave", function(){ artEls.forEach(function(a){ a.classList.remove("on"); }); });
+    $(".filt", fl).addEventListener("click", function(e){
+      var b = e.target.closest("button"); if(!b) return;
+      $$("button", this).forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+      var k = b.getAttribute("data-kind");
+      $$(".frow, .tile", fl).forEach(function(c){
+        c.hidden = !(k === "all" || (c.getAttribute("data-kinds")||"").split(" ").indexOf(k) > -1);
+      });
+    });
+  }
 
-  /* project page */
+  /* film page */
   var fp = $("[data-film-page]");
   if(fp){
     var m = location.pathname.match(/\/films\/([a-z0-9-]+)/);
     var slug = m ? m[1] : (new URLSearchParams(location.search).get("f") || "");
     var f = bySlug(slug);
     if(!f){
-      fp.innerHTML = '<section class="phead"><div class="wrap"><div class="label">Films</div><h1 class="d1">Not on the slate.</h1><p class="lead">This project is not on our slate. <a class="tlink" href="/films">See all films <span class="arrow">↗</span></a></p></div></section>';
+      fp.innerHTML = '<section class="light sec g phead" style="min-height:70svh"><h1 class="xl">Not on the slate.</h1><p class="m" style="margin-top:20px"><a class="ul" href="/films">All films</a></p></section>';
     } else {
       document.title = f.title + " — Kalyna Film";
       var d = $('meta[name="description"]'); if(d && f.logline) d.setAttribute("content", f.logline);
       var i = FILMS.indexOf(f), next = FILMS[(i+1)%FILMS.length];
-      var rows = [["Format", f.format], ["Status", f.status], ["Running time", f.runtime], ["Length", f.episodes]]
+      var facts = [["Format", f.format], ["Status", f.status], ["Running time", f.runtime], ["Length", f.episodes]]
         .concat((f.credits||[]).map(function(c){ return [c.role, c.name]; }))
         .concat([["Production", "Kalyna Film"]])
         .filter(function(x){ return x[1]; });
       var lead = f.logline || (f.tagline ? f.tagline + "." : "Details coming soon.");
-      var html =
-        '<section class="fhero">'+(f.art ? '<img class="art" src="'+art(f)+'" alt="">' : plate(f))+
-        '<div class="in"><div><div class="label"><a href="/films">Films</a> <span class="red">/</span> '+pad(i+1)+'</div>'+
-        '<h1 class="d1">'+esc(f.title)+'</h1></div>'+
-        '<div class="side"><div class="bill">'+bill(f)+'</div></div></div></section>'+
-        '<section class="sec"><div class="wrap fbody">'+
-          (f.poster ? '<div class="poster rv"><img src="'+esc(f.poster)+'" alt="'+esc(f.title)+' poster" width="800" height="1200"></div>' : '<div></div>')+
-          '<div><p class="log rv">'+esc(lead)+'</p>'+
-          ((f.synopsis||[]).length ? '<div class="syn rv">'+f.synopsis.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join("")+'</div>' : '')+
-          '<dl class="credits rv">'+rows.map(function(x){ return '<div><dt class="label">'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'; }).join("")+'</dl>'+
-          '<div class="acts"><a class="btn" href="/industry?project='+esc(f.slug)+'">Request screener access <span class="arrow">↗</span></a>'+
-          '<a class="tlink" href="/films">All films</a></div></div>'+
-        '</div></section>';
-      if((f.stills||[]).length) html +=
-        '<section class="sec tight"><div class="wrap"><div class="sec-head"><div class="label">Stills</div></div><div class="stills">'+
-        f.stills.map(function(s, n){ return '<figure class="rv"><img src="'+esc(s)+'" alt="'+esc(f.title)+', still '+(n+1)+'" loading="lazy"></figure>'; }).join("")+
-        '</div></div></section>';
-      html += '<a class="next" href="/films/'+esc(next.slug)+'">'+(next.art ? '<img src="'+art(next)+'" alt="" loading="lazy">' : plate(next))+
-        '<div class="in"><div><div class="label">Next film</div><h2 class="d2">'+esc(next.title)+'</h2></div><span class="go arrow" aria-hidden="true">↗</span></div></a>';
-      fp.innerHTML = html;
+      fp.innerHTML = slide(f, {link:false, eager:true, h1:true}) +
+        '<section class="light sec g"><div class="finfo">'+
+          '<div class="poster">'+(f.poster ? '<img src="'+esc(f.poster)+'" alt="'+esc(f.title)+' poster" width="800" height="1200">' : '')+'</div>'+
+          '<div class="syn"><p class="l">'+esc(lead)+'</p>'+
+            (f.synopsis||[]).map(function(p){ return '<p class="m">'+esc(p)+'</p>'; }).join("")+
+            '<div class="acts"><a class="ob fill" href="/industry?project='+esc(f.slug)+'">Request a screener →</a><a class="ob" href="/films">All films</a></div></div>'+
+          '<dl class="facts">'+facts.map(function(x){ return '<div><dt class="cap mute">'+esc(x[0])+'</dt><dd class="m">'+esc(x[1])+'</dd></div>'; }).join("")+'</dl>'+
+        '</div>'+
+        ((f.stills||[]).length ? '<div class="stills">'+f.stills.map(function(s, n){ return '<img src="'+esc(s)+'" alt="'+esc(f.title)+', still '+(n+1)+'" loading="lazy">'; }).join("")+'</div>' : '')+
+        '</section>'+ slide(next, {short:true, label:"Next film"});
     }
   }
 
@@ -188,16 +168,14 @@
     }); });
     function close(){ reel.classList.remove("open"); rv.pause(); }
     $(".x", reel).addEventListener("click", close);
-    reel.addEventListener("click", function(e){ if(e.target === reel) close(); });
     document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
   }
 
-  /* reveal */
-  var els = $$(".rv");
-  if("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); }, {rootMargin:"0px 0px -6% 0px"});
-    els.forEach(function(el){ io.observe(el); });
-  } else els.forEach(function(el){ el.classList.add("in"); });
+  /* fit after the font is in, and on resize */
+  fitAll();
+  if(document.fonts && document.fonts.load) document.fonts.load('500 100px "Inter Tight"').then(fitAll).catch(function(){});
+  window.addEventListener("load", fitAll);
+  var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(fitAll, 120); });
 
   $$("[data-year]").forEach(function(el){ el.textContent = new Date().getFullYear(); });
 })();
