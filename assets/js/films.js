@@ -3,11 +3,13 @@
    the home slate, the Films page and each project page (/films/<slug>).
    kinds: "documentary", "scripted", "series" (drive the filters).
    feature: true puts the film on the home page as a full-screen still.
+   video: file name in /assets/video/films (<video>.mp4 and <video>-s.mp4), a silent loop played behind the title.
    art: file name in /assets/img/keyart (wide image, <art>.jpg and <art>-s.jpg). "" = no image yet.
    Leave a field empty ("") or remove it when it is not known yet. */
 window.FILMS = [
   {
     slug: "asymmetric",
+    video: "asymmetric",
     feature: true,
     title: "Asymmetric",
     kinds: ["documentary"],
@@ -24,6 +26,7 @@ window.FILMS = [
   },
   {
     slug: "life-train",
+    video: "life-train",
     feature: true,
     title: "Life Train",
     kinds: ["documentary"],
@@ -40,6 +43,7 @@ window.FILMS = [
   },
   {
     slug: "there-shall-be-light",
+    video: "there-shall-be-light",
     feature: true,
     title: "There Shall Be Light",
     kinds: ["documentary"],
@@ -56,6 +60,8 @@ window.FILMS = [
   },
   {
     slug: "untold-stories-of-the-eastern-front",
+    feature: true,
+    video: "untold-stories",
     title: "Untold Stories of the Eastern Front",
     kinds: ["documentary", "series"],
     format: "Historical documentary series",
@@ -68,18 +74,22 @@ window.FILMS = [
   },
   {
     slug: "bakhmut-brothers",
+    feature: true,
+    video: "bakhmut-brothers",
     title: "Bakhmut Brothers",
     kinds: ["documentary"],
     format: "Feature documentary",
     status: "",
+    tagline: "Football becomes their second chance",
     logline: "",
     synopsis: [],
-    art: "",
+    art: "bakhmut-brothers",
     poster: "",
     credits: [], stills: [], home: true
   },
   {
     slug: "under-the-nuclear-shadow",
+    video: "under-the-nuclear-shadow",
     title: "Under the Nuclear Shadow",
     kinds: [],
     format: "",
@@ -93,6 +103,7 @@ window.FILMS = [
   },
   {
     slug: "the-choice",
+    video: "the-choice",
     title: "The Choice",
     kinds: ["scripted"],
     format: "Film",
@@ -126,6 +137,7 @@ window.FILMS = [
   },
   {
     slug: "plyusha",
+    video: "plyusha",
     title: "Plyusha: Service Dogs at War",
     kinds: ["documentary"],
     format: "Documentary",

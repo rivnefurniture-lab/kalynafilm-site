@@ -14,13 +14,16 @@
   }
   function bySlug(s){ for(var i=0;i<FILMS.length;i++) if(FILMS[i].slug===s) return FILMS[i]; return null; }
   function art(f, small){ return f.art ? "/assets/img/keyart/"+f.art+(small?"-s":"")+".jpg" : ""; }
+  var PHONE = window.matchMedia && window.matchMedia("(max-width: 900px) and (orientation: portrait)").matches;
+  var STILL = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* loops come in three cuts: full (wide), -s (small wide, for tiles), -m (portrait, for phones) */
+  function vid(f, cut){ return f.video ? "/assets/video/films/"+f.video+(cut?"-"+cut:"")+".mp4" : ""; }
 
   /* header */
   var hdr = $(".hdr"), lastY = window.scrollY, mb = $(".menu-btn");
   function onScroll(){
     if(!hdr) return;
     var y = window.scrollY;
-    document.body.classList.toggle("past", y > window.innerHeight * .55);
     var under = document.elementsFromPoint(window.innerWidth / 2, 26).filter(function(e){ return !hdr.contains(e) && !e.closest(".mmenu"); })[0];
     var sec = under && under.closest(".light, .dark, .redband, .slide, .hero");
     hdr.classList.toggle("on-light", !!(sec && sec.classList.contains("light")));
@@ -66,12 +69,13 @@
     var tag = opts.link === false ? "section" : "a", href = opts.link === false ? "" : ' href="/films/'+esc(f.slug)+'"';
     return '<'+tag+' class="slide'+(f.art?'':' plain')+(opts.short?' short':'')+'"'+href+'>'+
       (f.art ? '<img src="'+art(f)+'" alt=""'+(opts.eager?'':' loading="lazy"')+'>' : '')+
+      (f.video ? '<video muted loop playsinline preload="none" aria-hidden="true" data-v="'+vid(f, PHONE ? "m" : "")+'"></video>' : '')+
       '<div class="in"><div class="meta"><span class="cap">'+esc(opts.label || meta(f))+'</span>'+
       (opts.button ? '<span class="ob">'+esc(opts.button)+' →</span>' : '')+'</div>'+
       '<'+(opts.h1?'h1':'div')+' class="fit" data-fit="'+esc(f.title)+'" data-h="'+(opts.short?'.46':'.5')+'">'+esc(f.title)+'</'+(opts.h1?'h1':'div')+'></div></'+tag+'>';
   }
   function tile(f){
-    return '<a class="tile" href="/films/'+esc(f.slug)+'" data-kinds="'+esc((f.kinds||[]).join(" "))+'"><div class="pic">'+
+    return '<a class="tile" href="/films/'+esc(f.slug)+'" data-kinds="'+esc((f.kinds||[]).join(" "))+'"'+(f.video?' data-v="'+vid(f, "s")+'"':'')+'><div class="pic">'+
       (f.art ? '<img src="'+art(f, true)+'" alt="'+esc(f.title)+'" loading="lazy">' : '<b>'+esc(f.title)+'</b>')+'</div>'+
       '<div class="row"><span>'+esc(f.title)+'</span><span class="s mute">'+esc(kind(f))+'</span></div></a>';
   }
@@ -91,16 +95,23 @@
       return '<a class="frow" href="/films/'+esc(f.slug)+'" data-kinds="'+esc((f.kinds||[]).join(" "))+'"><span>'+esc(f.title)+'</span><small>'+esc(kind(f))+'</small></a>';
     }).join("");
     $(".ftiles", fl).innerHTML = FILMS.map(tile).join("");
-    var artEls = $$(".farts > *", fl);
+    var artEls = $$(".farts > *", fl), fv = document.createElement("video"), ft;
+    fv.muted = true; fv.loop = true; fv.playsInline = true; fv.setAttribute("playsinline", ""); fv.className = "fv";
+    arts.appendChild(fv);
+    fv.addEventListener("playing", function(){ fv.classList.add("on"); });
+    function stopFv(){ clearTimeout(ft); fv.classList.remove("on"); fv.pause(); }
     $$(".frow", rows).forEach(function(r, i){
       r.addEventListener("mouseenter", function(){
         artEls.forEach(function(a, k){
           if(k === i && a.tagName === "IMG" && !a.getAttribute("src")) a.setAttribute("src", a.getAttribute("data-src"));
           a.classList.toggle("on", k === i);
         });
+        stopFv();
+        var src = vid(FILMS[i], "");
+        if(src && !STILL) ft = setTimeout(function(){ fv.src = src; var p = fv.play(); if(p && p.catch) p.catch(function(){}); }, 320);
       });
     });
-    rows.addEventListener("mouseleave", function(){ artEls.forEach(function(a){ a.classList.remove("on"); }); });
+    rows.addEventListener("mouseleave", function(){ artEls.forEach(function(a){ a.classList.remove("on"); }); stopFv(); });
     $(".filt", fl).addEventListener("click", function(e){
       var b = e.target.closest("button"); if(!b) return;
       $$("button", this).forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
@@ -172,6 +183,38 @@
     function close(){ reel.classList.remove("open"); rv.pause(); }
     $(".x", reel).addEventListener("click", close);
     document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+  }
+
+  /* film loops: load and play only while the slide is on screen */
+  var loops = $$(".slide video[data-v]");
+  if(loops.length && !STILL && "IntersectionObserver" in window){
+    var vo = new IntersectionObserver(function(es){ es.forEach(function(x){
+      var v = x.target;
+      if(x.isIntersecting){
+        if(!v.getAttribute("src")) v.setAttribute("src", v.getAttribute("data-v"));
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+      } else v.pause();
+    }); }, {threshold:.3});
+    loops.forEach(function(v){
+      v.addEventListener("playing", function(){ v.classList.add("on"); });
+      vo.observe(v);
+    });
+  }
+
+  /* grid tiles: the loop plays under the cursor */
+  if(!STILL && window.matchMedia && window.matchMedia("(hover: hover)").matches){
+    $$(".tile[data-v]").forEach(function(t){
+      var v = null;
+      t.addEventListener("mouseenter", function(){
+        if(!v){
+          v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", "");
+          v.addEventListener("playing", function(){ v.classList.add("on"); });
+          v.src = t.getAttribute("data-v"); $(".pic", t).appendChild(v);
+        }
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+      });
+      t.addEventListener("mouseleave", function(){ if(v){ v.pause(); v.classList.remove("on"); } });
+    });
   }
 
   /* fit after the font is in, and on resize */
