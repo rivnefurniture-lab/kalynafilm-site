@@ -2,8 +2,8 @@
    One object per project. Edit the text here and every page updates:
    the home slate, the Films page and each project page (/films/<slug>).
    kinds: "documentary", "scripted", "series" (drive the filters).
-   feature: true puts the film on the home page as a full-screen still.
-   video: file name in /assets/video/films (<video>.mp4 and <video>-s.mp4), a silent loop played behind the title.
+   feature: true puts the film on the home page as a full-screen slide (keep it to five).
+   video: file name in /assets/video/films (<video>.mp4 wide, <video>-s.mp4 small, <video>-m.mp4 portrait for phones), a silent loop played behind the title.
    art: file name in /assets/img/keyart (wide image, <art>.jpg and <art>-s.jpg). "" = no image yet.
    Leave a field empty ("") or remove it when it is not known yet. */
 window.FILMS = [
@@ -59,6 +59,21 @@ window.FILMS = [
     credits: [], stills: [], home: true
   },
   {
+    slug: "under-the-nuclear-shadow",
+    video: "under-the-nuclear-shadow",
+    feature: true,
+    title: "Under the Nuclear Shadow",
+    kinds: [],
+    format: "",
+    status: "Coming soon",
+    tagline: "The largest nuclear disaster the world has ever faced",
+    logline: "",
+    synopsis: [],
+    art: "under-the-nuclear-shadow",
+    poster: "/assets/img/posters/under-the-nuclear-shadow.jpg",
+    credits: [], stills: [], home: true
+  },
+  {
     slug: "untold-stories-of-the-eastern-front",
     feature: true,
     video: "untold-stories",
@@ -74,7 +89,6 @@ window.FILMS = [
   },
   {
     slug: "bakhmut-brothers",
-    feature: true,
     video: "bakhmut-brothers",
     title: "Bakhmut Brothers",
     kinds: ["documentary"],
@@ -85,20 +99,6 @@ window.FILMS = [
     synopsis: [],
     art: "bakhmut-brothers",
     poster: "",
-    credits: [], stills: [], home: true
-  },
-  {
-    slug: "under-the-nuclear-shadow",
-    video: "under-the-nuclear-shadow",
-    title: "Under the Nuclear Shadow",
-    kinds: [],
-    format: "",
-    status: "Coming soon",
-    tagline: "The largest nuclear disaster the world has ever faced",
-    logline: "",
-    synopsis: [],
-    art: "under-the-nuclear-shadow",
-    poster: "/assets/img/posters/under-the-nuclear-shadow.jpg",
     credits: [], stills: [], home: true
   },
   {

@@ -98,7 +98,8 @@
     var artEls = $$(".farts > *", fl), fv = document.createElement("video"), ft;
     fv.muted = true; fv.loop = true; fv.playsInline = true; fv.setAttribute("playsinline", ""); fv.className = "fv";
     arts.appendChild(fv);
-    fv.addEventListener("playing", function(){ fv.classList.add("on"); });
+    /* once the teaser is running the still steps aside, so the two never show at once */
+    fv.addEventListener("playing", function(){ fv.classList.add("on"); artEls.forEach(function(a){ a.classList.remove("on"); }); });
     function stopFv(){ clearTimeout(ft); fv.classList.remove("on"); fv.pause(); }
     $$(".frow", rows).forEach(function(r, i){
       r.addEventListener("mouseenter", function(){
