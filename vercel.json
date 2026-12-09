@@ -2,6 +2,16 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/films/:slug", "destination": "/film" }
+    {
+      "source": "/films/:slug",
+      "destination": "/film"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/films/there-shall-be-light",
+      "destination": "/films/land-of-heroes",
+      "permanent": true
+    }
   ]
 }

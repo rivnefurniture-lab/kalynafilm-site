@@ -14,7 +14,7 @@ window.FILMS = [
     title: "Asymmetric",
     kinds: ["documentary"],
     format: "Feature documentary",
-    status: "In production",
+    status: "Post-production",
     tagline: "A modern warfare story",
     logline: "Inside the technological transformation of modern warfare.",
     synopsis: [],
@@ -31,7 +31,7 @@ window.FILMS = [
     title: "Life Train",
     kinds: ["documentary"],
     format: "Feature documentary",
-    status: "",
+    status: "Completed",
     logline: "The Ukrainian railway workers who risked their lives every day to evacuate people from the most dangerous regions of the war.",
     synopsis: [
       "The extraordinary journeys of courageous Ukrainian railway workers who kept evacuation trains running out of the most dangerous war-torn regions.",
@@ -42,20 +42,19 @@ window.FILMS = [
     credits: [], stills: [], home: true
   },
   {
-    slug: "there-shall-be-light",
-    video: "there-shall-be-light",
+    slug: "land-of-heroes",
+    video: "land-of-heroes",
     feature: true,
-    title: "There Shall Be Light",
-    kinds: ["documentary"],
-    format: "Feature documentary",
-    status: "Open for co-production",
-    runtime: "85 min",
-    logline: "Ukraine’s power workers restore light under constant enemy fire, so the country does not plunge into darkness.",
+    title: "Land of Heroes",
+    kinds: ["documentary", "series"],
+    format: "Documentary series",
+    status: "Completed",
+    logline: "Twelve extraordinary Ukrainians whose courage and sacrifice earned them the nation’s highest honour.",
     synopsis: [
-      "Their stories, where courage meets life-threatening danger to keep the lights on for millions."
+      "Through intimate personal stories, exclusive frontline footage and testimonies from those closest to them, the series explores the people behind the title of Hero of Ukraine and what it truly means to be a hero."
     ],
-    art: "there-shall-be-light",
-    poster: "/assets/img/posters/there-shall-be-light.jpg",
+    art: "land-of-heroes",
+    poster: "",
     credits: [], stills: [], home: true
   },
   {
@@ -63,11 +62,11 @@ window.FILMS = [
     video: "under-the-nuclear-shadow",
     feature: true,
     title: "Under the Nuclear Shadow",
-    kinds: [],
+    kinds: ["documentary"],
     format: "",
-    status: "Coming soon",
+    status: "Production",
     tagline: "The largest nuclear disaster the world has ever faced",
-    logline: "",
+    logline: "Revisiting the world’s worst nuclear disaster as humanity confronts the looming threat of a catastrophe that could threaten its very existence.",
     synopsis: [],
     art: "under-the-nuclear-shadow",
     poster: "/assets/img/posters/under-the-nuclear-shadow.jpg",
@@ -80,8 +79,8 @@ window.FILMS = [
     title: "Untold Stories of the Eastern Front",
     kinds: ["documentary", "series"],
     format: "Historical documentary series",
-    status: "In development",
-    logline: "The Eastern Front told from Ukraine’s perspective rather than Moscow’s, built from important and lesser-known archive footage.",
+    status: "Completed",
+    logline: "Exploring the untold stories of the Second World War through rare, meticulously restored archival footage from the Eastern Front.",
     synopsis: [],
     art: "untold-stories",
     poster: "/assets/img/posters/untold-stories.jpg",
@@ -93,9 +92,9 @@ window.FILMS = [
     title: "Bakhmut Brothers",
     kinds: ["documentary"],
     format: "Feature documentary",
-    status: "",
+    status: "Development",
     tagline: "Football becomes their second chance",
-    logline: "",
+    logline: "Two brothers who lost everything to war rebuild their lives through football, united by the dream of one day playing in the Champions League.",
     synopsis: [],
     art: "bakhmut-brothers",
     poster: "",
@@ -106,16 +105,15 @@ window.FILMS = [
     video: "the-choice",
     title: "The Choice",
     kinds: ["scripted"],
-    format: "Film",
-    status: "",
-    logline: "Trapped in her own home with three terrified Russian soldiers, an elderly woman devises a daring plan to outsmart and outlast them.",
+    format: "Short film",
+    status: "Completed",
+    logline: "When three enemy soldiers burst into her home seeking shelter from artillery fire, an elderly woman finds herself trapped with the very men she fears most.",
     synopsis: [
-      "In the depths of her own home, an elderly woman confronts her greatest challenge when three scared-to-death Russian soldiers break in, seeking refuge from Ukrainian artillery fire.",
-      "Trapped with the enemy, she devises a daring plan to outsmart and outlast them, proving that even in the face of adversity, humanity prevails."
+      "Outnumbered but unbroken, she turns her home into a battleground of wits, devising a daring plan to outsmart the enemy and survive."
     ],
     art: "the-choice",
     poster: "/assets/img/posters/the-choice.jpg",
-    credits: [{ role: "A film by", name: "Viktoriya Melnykova" }],
+    credits: [],
     stills: ["/assets/img/stills/the-choice-2.jpg", "/assets/img/stills/the-choice-1.jpg", "/assets/img/stills/the-choice-3.jpg"],
     home: true
   },
@@ -124,12 +122,11 @@ window.FILMS = [
     title: "A Promise to God",
     kinds: ["scripted", "series"],
     format: "Drama series",
-    status: "",
+    status: "Completed",
     episodes: "24 episodes",
-    logline: "Years after leaving her unfaithful lover, a journalist learns that her son’s only hope is the cord blood of a sibling.",
+    logline: "Pregnant and betrayed, a journalist walks away from her unfaithful lover to raise their child alone. Years later, when her son urgently needs a donor, she discovers that his only hope lies in the umbilical cord blood of a sibling.",
     synopsis: [
-      "A journalist cuts ties with her unfaithful lover while expecting his child. Years later her son needs a donor, and the only hope is the cord blood of a sibling.",
-      "A story about the fight for a little boy’s life that forces everyone to rethink what matters."
+      "Forced to confront a past she thought she had left behind, she faces an impossible emotional dilemma. A powerful story of betrayal, forgiveness and the lengths a mother will go to save her child."
     ],
     art: "a-promise-to-god",
     poster: "/assets/img/posters/a-promise-to-god.jpg",
@@ -140,13 +137,11 @@ window.FILMS = [
     video: "plyusha",
     title: "Plyusha: Service Dogs at War",
     kinds: ["documentary"],
-    format: "Documentary",
-    status: "Open for co-production",
-    runtime: "60 min",
-    logline: "A visually impaired man and his service dog, separated by the war in Ukraine.",
+    format: "Feature documentary",
+    status: "Pre-production",
+    logline: "When war separates a visually impaired Ukrainian man from his service dog, both are forced to navigate a world without the companion they have come to depend on.",
     synopsis: [
-      "Serhii, a visually impaired man, and his service dog Plyusha are separated by the war in Ukraine.",
-      "A unique look at the unbreakable bond between humans and service dogs, and their critical role in the hardest times."
+      "An intimate and deeply moving documentary exploring the unbreakable bond between humans and service dogs, the power of companionship and the vital role these animals play in helping people overcome extraordinary adversity."
     ],
     art: "plyusha",
     poster: "/assets/img/posters/plyusha.jpg",
@@ -157,12 +152,10 @@ window.FILMS = [
     title: "Kill Me Gently",
     kinds: ["scripted"],
     format: "Feature film · Dark comedy",
-    status: "Open for co-production",
-    runtime: "90 min",
-    logline: "To inherit a fortune, the youngest granddaughter must marry and kill her spouse on the wedding night. Then the family learns grandma is still alive.",
+    status: "Pre-production",
+    logline: "To inherit millions, the youngest granddaughter must fulfil her grandmother’s bizarre final wish: marry and murder her spouse on their wedding night.",
     synopsis: [
-      "A close-knit family receives a bizarre last will from a grandmother everyone thought died in a shipwreck years ago: the youngest granddaughter must marry and, on her wedding night, kill her spouse to inherit the multi-million-dollar legacy.",
-      "Then they discover grandma is still alive."
+      "There’s just one problem. Grandma isn’t dead."
     ],
     art: "kill-me-gently",
     poster: "/assets/img/posters/kill-me-gently.jpg",
