@@ -153,6 +153,18 @@
     }
   }
 
+  /* archive licensing form */
+  var af = $("#archive-form");
+  if(af){
+    af.addEventListener("submit", function(e){
+      e.preventDefault();
+      var v = function(n){ return (af.elements[n] && af.elements[n].value || "").trim(); };
+      var body = "Name: "+v("name")+"\nCompany: "+v("company")+"\nEmail: "+v("email")+"\nCollection: "+(v("collection")||"Not specified")+"\n\n"+v("message");
+      location.href = "mailto:kf@kalynafilm.com?subject="+encodeURIComponent("Archive licensing enquiry: "+(v("company")||v("name")))+"&body="+encodeURIComponent(body);
+      var ok = $("#archive-ok"); if(ok) ok.hidden = false;
+    });
+  }
+
   /* industry form */
   var form = $("#access-form");
   if(form){
