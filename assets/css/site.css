@@ -137,7 +137,7 @@ a.slide:hover>img{transform:scale(1.025)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,48px) var(--g)}
 .card .pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:#161616;margin-bottom:12px}
 .card img{width:100%;height:100%;object-fit:cover}
-.card .tag{position:absolute;left:10px;top:9px;color:#fff;font-size:12px;letter-spacing:0;text-shadow:0 1px 6px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.35)}
+.card .tag{position:absolute;left:10px;top:9px;color:#fff;font-size:12px;letter-spacing:0;background:rgba(16,16,16,.55);padding:3px 7px 4px}
 .card h3{font-size:clamp(20px,1.75vw,26px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
 .card p{font-size:14px;letter-spacing:0;color:var(--grey);line-height:1.35}
 .card .by{margin-top:10px;font-size:12px;letter-spacing:0}
@@ -176,6 +176,7 @@ a.slide:hover>img{transform:scale(1.025)}
 /* film page */
 .finfo{display:grid;grid-template-columns:3fr 5fr 4fr;gap:clamp(24px,3vw,48px) var(--g);align-items:start}
 .finfo .poster img{width:100%;height:auto}
+.finfo.nop{grid-template-columns:8fr 4fr}
 .finfo .syn p{max-width:46ch}
 .finfo .syn .l{margin-bottom:.7em;max-width:22ch}
 .finfo .syn p+p{margin-top:.8em}
@@ -204,7 +205,7 @@ a.slide:hover>img{transform:scale(1.025)}
 .shelf img{aspect-ratio:2/3;object-fit:cover;width:100%;margin-bottom:8px}
 @media (max-width:760px){.shelf{grid-template-columns:repeat(2,1fr)}}
 .shelf.s3{grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,7vw,128px)}
-@media (max-width:460px){.shelf.s3{grid-template-columns:repeat(2,1fr);column-gap:var(--g)}}
+@media (max-width:460px){.shelf.s3{column-gap:12px}.shelf.s3 figcaption{font-size:14px}}
 .pcenter{min-height:64svh;display:flex;align-items:center;justify-content:center;text-align:center;padding-bottom:clamp(40px,6vw,110px)}
 .pcenter .hl{display:inline-block;background:var(--red);color:var(--ivory);line-height:.9;padding:.02em .1em .14em;margin-top:.08em}
 .pcenter h1{font-size:clamp(52px,9vw,164px);font-weight:500;letter-spacing:-.055em;line-height:.88;max-width:11ch;margin:0 auto}
