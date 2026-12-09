@@ -159,7 +159,7 @@
     var box = $("#projects", form);
     box.innerHTML = FILMS.map(function(f){
       return '<label><input type="checkbox" name="project" value="'+esc(f.title)+'" data-slug="'+esc(f.slug)+'"> '+esc(f.title)+'</label>';
-    }).join("");
+    }).join("") + '<label><input type="checkbox" name="project" value="Other" data-slug="other"> Other</label>';
     var want = new URLSearchParams(location.search).get("project");
     if(want) $$("input", box).forEach(function(c){ if(c.getAttribute("data-slug")===want) c.checked = true; });
     form.addEventListener("submit", function(e){
