@@ -139,11 +139,11 @@
         .concat((f.credits||[]).map(function(c){ return [c.role, c.name]; }))
         .concat([["Production", "Kalyna Film"]])
         .filter(function(x){ return x[1]; });
-      var lead = f.logline || (f.tagline ? f.tagline + "." : "Details coming soon.");
+      var lead = f.logline || (f.tagline ? f.tagline + "." : (f.status ? "In " + f.status.toLowerCase() + "." : ""));
       fp.innerHTML = slide(f, {link:false, eager:true, h1:true}) +
         '<section class="light sec g"><div class="finfo'+(f.poster ? '' : ' nop')+'">'+
           (f.poster ? '<div class="poster"><img src="'+esc(f.poster)+'" alt="'+esc(f.title)+' poster" width="800" height="1200"></div>' : '')+
-          '<div class="syn"><p class="l">'+esc(lead)+'</p>'+
+          '<div class="syn">'+(lead ? '<p class="l">'+esc(lead)+'</p>' : '')+
             (f.synopsis||[]).map(function(p){ return '<p class="m">'+esc(p)+'</p>'; }).join("")+
             '<div class="acts"><a class="ob fill" href="/industry?project='+esc(f.slug)+'">Request a screener →</a><a class="ob" href="/films">All films</a></div></div>'+
           '<dl class="facts">'+facts.map(function(x){ return '<div><dt class="cap mute">'+esc(x[0])+'</dt><dd class="m">'+esc(x[1])+'</dd></div>'; }).join("")+'</dl>'+
