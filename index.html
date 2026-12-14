@@ -20,6 +20,36 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body class="home">
+<div class="intro" id="intro" aria-label="Kalyna Film intro">
+  <video playsinline preload="auto" src="/assets/video/intro.mp4"></video>
+  <div class="ctl"><button class="ob snd" hidden>Sound on</button><button class="ob skip">Skip</button></div>
+</div>
+<script>
+(function(){
+  var el = document.getElementById("intro"), seen = false;
+  try { seen = sessionStorage.getItem("kf-intro") === "1"; sessionStorage.setItem("kf-intro", "1"); } catch(e){}
+  if(seen){ el.parentNode.removeChild(el); return; }
+  var html = document.documentElement, v = el.querySelector("video"), snd = el.querySelector(".snd"), t;
+  html.classList.add("intro-on");
+  function done(){
+    if(el.classList.contains("out")) return;
+    clearTimeout(t); el.classList.add("out"); html.classList.remove("intro-on");
+    setTimeout(function(){ v.pause(); if(el.parentNode) el.parentNode.removeChild(el); }, 700);
+  }
+  v.addEventListener("ended", done);
+  v.addEventListener("error", done);
+  v.addEventListener("playing", function(){ clearTimeout(t); t = setTimeout(done, 9000); });
+  el.querySelector(".skip").addEventListener("click", done);
+  snd.addEventListener("click", function(){ v.muted = false; v.currentTime = 0; v.play(); snd.hidden = true; });
+  t = setTimeout(done, 5000);
+  v.muted = false;
+  var p = v.play();
+  if(p && p.then) p.catch(function(){
+    v.muted = true; snd.hidden = false;
+    var q = v.play(); if(q && q.catch) q.catch(done);
+  });
+})();
+</script>
 <header class="hdr">
   <div class="in">
     <nav aria-label="Main"><a href="/films">Films</a><a href="/studio">Studio</a><a href="/archive">Archive licensing</a><a href="/partners">Partners</a><a href="/journal">Journal</a><a href="/contact">Contact</a></nav>
