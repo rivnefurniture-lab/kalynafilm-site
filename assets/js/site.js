@@ -3,14 +3,14 @@
   var $ = function(s, r){ return (r||document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
-  function meta(f){ return [f.format, f.status].filter(Boolean).join(" — ") || "Coming soon"; }
+  function meta(f){ return [f.format, f.status].filter(Boolean).join(" — "); }
   function kind(f){
     var k = f.kinds || [];
     if(k.indexOf("documentary") > -1 && k.indexOf("series") > -1) return "Documentary series";
     if(k.indexOf("series") > -1) return "Series";
     if(k.indexOf("documentary") > -1) return "Documentary";
     if(k.indexOf("scripted") > -1) return "Scripted";
-    return "Coming soon";
+    return f.status || "";
   }
   function bySlug(s){ for(var i=0;i<FILMS.length;i++) if(FILMS[i].slug===s) return FILMS[i]; return null; }
   function art(f, small){ return f.art ? "/assets/img/keyart/"+f.art+(small?"-s":"")+".jpg" : ""; }
