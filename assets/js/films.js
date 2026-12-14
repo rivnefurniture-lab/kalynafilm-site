@@ -64,7 +64,7 @@ window.FILMS = [
     title: "Under the Nuclear Shadow",
     kinds: ["documentary"],
     format: "",
-    status: "Production",
+    status: "Development",
     tagline: "The largest nuclear disaster the world has ever faced",
     logline: "Revisiting the world’s worst nuclear disaster as humanity confronts the looming threat of a catastrophe that could threaten its very existence.",
     synopsis: [],
