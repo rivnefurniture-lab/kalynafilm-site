@@ -150,7 +150,7 @@ window.FILMS = [
   {
     slug: "love-me-if-you-can",
     title: "Love Me If You Can",
-    kinds: [],
+    kinds: ["scripted"],
     format: "",
     status: "Development",
     logline: "",
