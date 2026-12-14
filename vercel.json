@@ -12,6 +12,11 @@
       "source": "/films/there-shall-be-light",
       "destination": "/films/land-of-heroes",
       "permanent": true
+    },
+    {
+      "source": "/films/bakhmut-brothers",
+      "destination": "/films",
+      "permanent": true
     }
   ]
 }

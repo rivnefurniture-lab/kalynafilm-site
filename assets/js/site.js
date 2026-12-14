@@ -185,19 +185,6 @@
     });
   }
 
-  /* showreel */
-  var reel = $(".reel");
-  if(reel){
-    var rv = $("video", reel);
-    $$("[data-reel]").forEach(function(b){ b.addEventListener("click", function(e){
-      e.preventDefault(); reel.classList.add("open"); if(!rv.src) rv.src = rv.getAttribute("data-src");
-      rv.currentTime = 0; var p = rv.play(); if(p && p.catch) p.catch(function(){});
-    }); });
-    function close(){ reel.classList.remove("open"); rv.pause(); }
-    $(".x", reel).addEventListener("click", close);
-    document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
-  }
-
   /* film loops: load and play only while the slide is on screen */
   var loops = $$(".slide video[data-v]");
   if(loops.length && !STILL && "IntersectionObserver" in window){
